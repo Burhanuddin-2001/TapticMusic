@@ -1,6 +1,5 @@
 using System.Text.Json;
 using Microsoft.UI.Dispatching;
-using Windows.Storage;
 
 namespace MusicPlayer.Services;
 
@@ -28,7 +27,7 @@ public sealed class SettingsService
     /// </summary>
     public SettingsService()
     {
-        _path = Path.Combine(ApplicationData.Current.LocalFolder.Path, "settings.json");
+        _path = Path.Combine(AppFolder.Path, "settings.json");
         _data = Load(_path);
 
         _saveTimer = DispatcherQueue.GetForCurrentThread().CreateTimer();

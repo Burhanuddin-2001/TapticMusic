@@ -446,8 +446,7 @@ public sealed class AudioService : IAudioService, IDisposable
 
         if (!string.IsNullOrEmpty(track.ArtKey))
         {
-            display.Thumbnail =
-                RandomAccessStreamReference.CreateFromUri(new Uri(AlbumArtCache.UriFor(track.ArtKey)));
+            display.Thumbnail = ReadThumbnail(AlbumArtCache.PathFor(track.ArtKey));
         }
 
         item.ApplyDisplayProperties(display);
@@ -455,5 +454,26 @@ public sealed class AudioService : IAudioService, IDisposable
         // The item is not held in a field: _player.Source owns it, and what actually needs
         // disposing is the MediaSource underneath, which _source already tracks.
         _player.Source = item;
+    }
+
+    /// <summary>
+    /// A cover for the Windows media overlay, or null if the file cannot be read. Copied into memory
+    /// because RandomAccessStreamReference.CreateFromUri does not take file paths, and
+    /// CreateFromFile needs an await that OpenSource does not have.
+    /// </summary>
+    private static RandomAccessStreamReference? ReadThumbnail(string path)
+    {
+        try
+        {
+            InMemoryRandomAccessStream memory = new();
+            using Stream writer = memory.AsStreamForWrite();
+            writer.Write(File.ReadAllBytes(path));
+            writer.Flush();
+            return RandomAccessStreamReference.CreateFromStream(memory.CloneStream());
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 }

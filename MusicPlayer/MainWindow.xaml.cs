@@ -62,7 +62,7 @@ public sealed partial class MainWindow : Window
             }
         };
 
-        AppWindow.SetIcon("Assets/AppIcon.ico");
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
 
         // Queued, not run inline: PART_TitleText is x:DeferLoadStrategy="Lazy" and is only realised
         // when the control moves to its TitleTextVisible state, which can land after this Loaded.

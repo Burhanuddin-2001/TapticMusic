@@ -1,6 +1,5 @@
 using System.Security.Cryptography;
 using System.Text;
-using Windows.Storage;
 
 namespace MusicPlayer.Services;
 
@@ -21,8 +20,7 @@ namespace MusicPlayer.Services;
 internal static class AlbumArtCache
 {
     /// <summary>
-    /// Beside library.db and settings.json, where every other per-user file already lives. This
-    /// name is also half of UriFor, so renaming it moves the SMTC thumbnail path with it.
+    /// Beside library.db and settings.json, where every other per-user file already lives.
     /// </summary>
     private const string FolderName = "artcache";
 
@@ -97,18 +95,12 @@ internal static class AlbumArtCache
         }
     }
 
-    /// <summary>
-    /// How every reader addresses a cached cover. ms-appdata:///local/ resolves to exactly the
-    /// folder Root is built from, and both consumers need that form rather than a file path:
-    /// BitmapImage does not accept a bare Windows path, and SMTC cannot use
-    /// RandomAccessStreamReference.CreateFromFile because that wants a StorageFile, and therefore
-    /// an await, while AudioService.OpenSource is synchronous.
-    /// </summary>
-    internal static string UriFor(string fileName) => $"ms-appdata:///local/{FolderName}/{fileName}";
+    /// <summary>The full path of a cached cover, which is how every reader addresses one.</summary>
+    internal static string PathFor(string fileName) => Path.Combine(Root, fileName);
 
     private static string EnsureFolder()
     {
-        string path = Path.Combine(ApplicationData.Current.LocalFolder.Path, FolderName);
+        string path = Path.Combine(AppFolder.Path, FolderName);
         Directory.CreateDirectory(path);
         return path;
     }

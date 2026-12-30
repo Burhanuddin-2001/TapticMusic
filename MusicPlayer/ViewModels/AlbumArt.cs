@@ -31,9 +31,7 @@ internal static class AlbumArt
             DecodePixelWidth = pixelWidth,
         };
 
-        // ms-appdata:///local/ and not a bare Windows path: that scheme resolves against exactly
-        // the folder the cache writes into, and BitmapImage does not accept a plain file path.
-        image.UriSource = new Uri(AlbumArtCache.UriFor(artKey));
+        image.UriSource = new Uri(AlbumArtCache.PathFor(artKey));
 
         return image;
     }

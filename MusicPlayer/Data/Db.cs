@@ -1,5 +1,5 @@
 ﻿using Microsoft.Data.Sqlite;
-using Windows.Storage;
+using MusicPlayer.Services;
 
 namespace MusicPlayer.Data;
 
@@ -151,11 +151,11 @@ public static class Db
     private static string? _connectionString;
 
     /// <summary>
-    /// LocalState inside the package container, beside settings.json.
+    /// In the per-user app folder, beside settings.json.
     /// </summary>
     private static string ConnectionString => _connectionString ??= new SqliteConnectionStringBuilder
     {
-        DataSource = Path.Combine(ApplicationData.Current.LocalFolder.Path, "library.db")
+        DataSource = Path.Combine(AppFolder.Path, "library.db")
     }.ToString();
 
     /// <summary>

@@ -1,9 +1,6 @@
 {
   "profiles": {
-    "Taptic Music (Package)": {
-      "commandName": "MsixPackage"
-    },
-    "Taptic Music (Unpackaged)": {
+    "Taptic Music": {
       "commandName": "Project"
     }
   }
